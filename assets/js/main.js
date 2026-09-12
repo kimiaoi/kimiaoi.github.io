@@ -1,18 +1,28 @@
 /* ==============================================================
-   L'AFFAIRE DU 10 JUIN — script commun
+   MARIAGE VINCENT & AMANDINE — script commun
    ============================================================== */
 
 /* -----------------------------------------------------------
-   1) DATE DU MARIAGE — À MODIFIER ICI UNE FOIS POUR TOUTES
+   1) DATE DE LA CÉRÉMONIE LAÏQUE — À MODIFIER ICI UNE FOIS POUR TOUTES
    Format : "AAAA-MM-JJTHH:MM:00"
    Cette valeur alimente le compte à rebours sur la page d'accueil.
    ----------------------------------------------------------- */
-const WEDDING_DATE = "2027-06-10T14:00:00"; // TODO: confirmer l'année et l'heure exactes
+const WEDDING_DATE = "2028-06-10T10:45:00";
+
+/* -----------------------------------------------------------
+   2) LIEN DU QUESTIONNAIRE RSVP — À COLLER ICI UNE FOIS CRÉÉ
+   Alimente tous les boutons marqués [data-rsvp-link] sur le site.
+   ----------------------------------------------------------- */
+const RSVP_URL = "#"; // TODO: coller le lien du formulaire (Google Forms ou équivalent)
 
 /* -----------------------------------------------------------
    Menu mobile
    ----------------------------------------------------------- */
 document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-rsvp-link]").forEach((el) => {
+    el.href = RSVP_URL;
+  });
+
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector("nav.case-tabs");
   if (toggle && nav) {
@@ -37,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const now = Date.now();
       const diff = target - now;
       if (diff <= 0) {
-        el.innerHTML = '<p class="fineprint">Le grand jour est arrivé — l\'affaire touche à sa conclusion.</p>';
+        el.innerHTML = '<p class="fineprint">Le grand jour est arrivé !</p>';
         clearInterval(timer);
         return;
       }
@@ -52,6 +62,57 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     tick();
     var timer = setInterval(tick, 1000);
+  }
+
+  /* -----------------------------------------------------------
+     Zoom des photos au clic (lightbox léger, sans dépendance)
+     ----------------------------------------------------------- */
+  const zoomableImgs = document.querySelectorAll(".photo-frame img");
+  if (zoomableImgs.length) {
+    const overlay = document.createElement("div");
+    overlay.className = "lightbox-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Photo agrandie");
+    overlay.innerHTML = '<button type="button" class="lightbox-close" aria-label="Fermer la photo">✕</button><img alt="">';
+    document.body.appendChild(overlay);
+    const overlayImg = overlay.querySelector("img");
+    const closeBtn = overlay.querySelector(".lightbox-close");
+    let lastFocused = null;
+
+    const closeLightbox = () => {
+      overlay.classList.remove("open");
+      overlayImg.src = "";
+      if (lastFocused) lastFocused.focus();
+    };
+    const openLightbox = (img) => {
+      lastFocused = img;
+      overlayImg.src = img.currentSrc || img.src;
+      overlayImg.alt = img.alt || "";
+      overlay.classList.add("open");
+      closeBtn.focus();
+    };
+
+    zoomableImgs.forEach((img) => {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "Agrandir : " + (img.alt ? img.alt : "photo"));
+      img.addEventListener("click", () => openLightbox(img));
+      img.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(img);
+        }
+      });
+    });
+
+    closeBtn.addEventListener("click", closeLightbox);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && overlay.classList.contains("open")) closeLightbox();
+    });
   }
 
   /* -----------------------------------------------------------

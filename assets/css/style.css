@@ -1,6 +1,7 @@
 /* ===================================================================
-   L'AFFAIRE DU 10 JUIN — feuille de style
-   Thème : dossier d'enquête victorienne (papier vieilli, encre, cire)
+   MARIAGE VINCENT & AMANDINE — feuille de style
+   Thème : élégance victorienne (papier vieilli, encre, cire), avec
+   une touche légère d'esprit d'enquête
    =================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Fraunces:ital,opsz,wght@1,9..144,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Special+Elite&display=swap');
@@ -73,6 +74,13 @@ h1,h2,h3,h4{
   color:var(--wax);
 }
 
+/* Fraunces a un "&" assez fantaisiste : pour tout esperluette isolée,
+   on préfère celle, bien plus lisible, d'EB Garamond en italique */
+.amp{
+  font-family:var(--f-body);
+  font-style:italic;
+}
+
 .container{
   max-width:920px;
   margin:0 auto;
@@ -107,30 +115,30 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .brand{
   font-family:var(--f-type);
   color:var(--paper);
-  font-size:.78rem;
-  letter-spacing:.12em;
+  font-size:.92rem;
+  letter-spacing:.1em;
   text-transform:uppercase;
   text-decoration:none;
   display:flex; align-items:center; gap:10px;
 }
-.brand .seal-mini{ width:26px; height:26px; flex:none; }
+.brand .seal-mini{ width:30px; height:30px; flex:none; }
 
 .nav-toggle{
   display:none;
   background:none; border:1px solid var(--brass-lt); color:var(--paper);
-  font-family:var(--f-type); font-size:.75rem; letter-spacing:.08em;
-  padding:8px 12px; cursor:pointer; text-transform:uppercase;
+  font-family:var(--f-type); font-size:.85rem; letter-spacing:.08em;
+  padding:10px 14px; cursor:pointer; text-transform:uppercase;
 }
 
 nav.case-tabs{ display:flex; gap:2px; }
 nav.case-tabs a{
   font-family:var(--f-type);
-  font-size:.72rem;
-  letter-spacing:.06em;
+  font-size:.86rem;
+  letter-spacing:.04em;
   text-transform:uppercase;
   color:var(--paper-dark);
   text-decoration:none;
-  padding:10px 14px;
+  padding:13px 18px;
   border:1px solid transparent;
   border-bottom:none;
   position:relative;
@@ -161,6 +169,28 @@ nav.case-tabs a[aria-current="page"]{
 }
 
 /* ---------------------------------------------------------------
+   BANDEAU "SITE EN CONSTRUCTION"
+   --------------------------------------------------------------- */
+.wip-banner{
+  background:var(--wax);
+  color:var(--paper);
+  padding:14px 0;
+  text-align:center;
+  border-bottom:3px double var(--brass-lt);
+}
+.wip-banner p{
+  margin:0;
+  font-family:var(--f-type);
+  font-size:.78rem;
+  letter-spacing:.03em;
+  line-height:1.6;
+}
+.wip-banner strong{
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+
+/* ---------------------------------------------------------------
    HÉROS
    --------------------------------------------------------------- */
 .hero{
@@ -188,34 +218,55 @@ nav.case-tabs a[aria-current="page"]{
   margin:0 auto 34px;
 }
 
-.date-block{
-  display:inline-flex;
-  gap:0;
+/* deux dates bien distinctes, reliées par un simple séparateur */
+.date-duo{
+  display:flex; align-items:center; justify-content:center; gap:16px;
+  margin-bottom:10px; flex-wrap:wrap;
+}
+.date-card{
   border:1px solid var(--ink);
   background:var(--paper);
   box-shadow:var(--shadow-card);
-  margin-bottom:10px;
+  padding:16px 30px;
+  text-align:center;
+  min-width:130px;
 }
-.date-block > div{
-  padding:16px 26px;
-  border-right:1px dashed var(--paper-deep);
-}
-.date-block > div:last-child{ border-right:none; }
-.date-block .num{
+.date-card .day{
   font-family:var(--f-display);
-  font-size:2.2rem;
+  font-size:2.3rem;
   font-weight:600;
   line-height:1;
   display:block;
 }
-.date-block .lbl{
+.date-card.main .day{ color:var(--wax); }
+.date-card .lbl{
   font-family:var(--f-type);
   font-size:.62rem;
-  letter-spacing:.1em;
+  letter-spacing:.08em;
   text-transform:uppercase;
   color:var(--sepia);
   display:block;
-  margin-top:6px;
+  margin-top:8px;
+}
+.date-card .lbl-sub{
+  display:block;
+  font-size:.9em;
+  opacity:.75;
+  margin-top:2px;
+}
+.date-sep{
+  font-family:var(--f-body);
+  font-style:italic;
+  font-size:1.8rem;
+  color:var(--wax);
+}
+.date-year{
+  font-family:var(--f-type);
+  font-size:1.15rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--wax);
+  margin:16px 0 8px;
 }
 .hero .fineprint{
   font-family:var(--f-type);
@@ -293,18 +344,45 @@ section + section{ border-top:1px solid var(--paper-deep); }
   border-top:1px dashed var(--paper-deep);
   display:grid;
   gap:10px;
+  min-width:0;
 }
-.meta-row{ display:flex; gap:12px; align-items:baseline; }
+.meta-row{ display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; min-width:0; }
 .meta-row .k{
   font-family:var(--f-type); font-size:.62rem; text-transform:uppercase;
   letter-spacing:.06em; color:var(--sepia); min-width:110px; flex:none;
 }
-.meta-row .v{ font-family:var(--f-body); }
+.meta-row .v{ font-family:var(--f-body); min-width:0; overflow-wrap:anywhere; flex:1 1 180px; }
 .meta-row a.btn-link{
   text-decoration:underline; text-decoration-color:var(--brass-lt); text-underline-offset:3px;
+  min-width:0; overflow-wrap:anywhere; flex:1 1 180px;
+}
+
+/* ---------------------------------------------------------------
+   LISTE À COCHER (indispensables à apporter, etc.)
+   --------------------------------------------------------------- */
+.packing-list{
+  list-style:none;
+  margin:18px 0 0;
+  padding:0;
+  display:grid;
+  gap:11px;
+}
+.packing-list li{
+  position:relative;
+  padding-left:30px;
+  font-family:var(--f-body);
+  font-size:1.05rem;
+}
+.packing-list li::before{
+  content:"";
+  position:absolute; left:0; top:.3em;
+  width:15px; height:15px;
+  border:1px solid var(--ink);
+  background:var(--paper-dark);
 }
 
 .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+.two-col > *{ min-width:0; }
 @media (max-width:760px){ .two-col{ grid-template-columns:1fr; } }
 
 /* ---------------------------------------------------------------
@@ -325,6 +403,7 @@ section + section{ border-top:1px solid var(--paper-deep); }
   content:"";
   position:absolute; inset:8px;
   border:1px solid var(--paper-deep);
+  pointer-events:none;
 }
 .photo-frame .cap{
   font-family:var(--f-type);
@@ -335,7 +414,36 @@ section + section{ border-top:1px solid var(--paper-deep); }
   z-index:1;
   max-width:80%;
 }
-.photo-frame img{ width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+.photo-frame img{ width:100%; height:100%; object-fit:cover; position:absolute; inset:0; cursor:zoom-in; }
+.photo-frame img:focus-visible{ outline:3px solid var(--brass); outline-offset:-3px; }
+
+/* ---------------------------------------------------------------
+   LIGHTBOX — zoom des photos au clic
+   --------------------------------------------------------------- */
+.lightbox-overlay{
+  position:fixed; inset:0; z-index:200;
+  background:rgba(15,11,8,.92);
+  display:flex; align-items:center; justify-content:center;
+  padding:56px 24px 24px;
+  opacity:0; visibility:hidden;
+  transition:opacity .25s ease;
+}
+.lightbox-overlay.open{ opacity:1; visibility:visible; }
+.lightbox-overlay img{
+  max-width:100%; max-height:100%;
+  border:1px solid var(--brass-lt);
+  box-shadow:0 20px 60px -20px rgba(0,0,0,.7);
+  cursor:default;
+}
+.lightbox-close{
+  position:absolute; top:16px; right:16px;
+  width:42px; height:42px;
+  background:var(--ink); color:var(--paper);
+  border:1px solid var(--brass-lt);
+  font-family:var(--f-type); font-size:1.1rem; line-height:1;
+  cursor:pointer;
+}
+.lightbox-close:hover{ background:var(--wax); }
 
 /* ---------------------------------------------------------------
    CACHET DE CIRE
@@ -456,9 +564,28 @@ details.qa .a{ margin-top:12px; color:var(--ink-soft); }
   background:var(--wax); top:50%; transform:rotate(45deg);
 }
 
+/* la règle d'or (blanc cassé vs blanc pur) : mise à part du reste de la palette */
+.rule-swatches{
+  gap:28px;
+  padding:16px 0 4px;
+  border-bottom:1px dashed var(--paper-deep);
+}
+.swatch-item{ display:flex; flex-direction:column; align-items:center; gap:8px; }
+.swatch-item .swatch-lbl{
+  font-family:var(--f-type);
+  font-size:.62rem;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--sepia);
+  white-space:nowrap;
+}
+
 .gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
 @media (max-width:700px){ .gallery{ grid-template-columns:repeat(2,1fr); } }
 .gallery figure{ margin:0; }
+/* les photos d'inspiration sont souvent en portrait : on montre la tenue en entier
+   plutôt que de la rogner pour remplir le cadre 4/3 */
+.gallery .photo-frame img{ object-fit:contain; padding:10px; }
 .gallery figcaption{
   font-family:var(--f-type); font-size:.62rem; letter-spacing:.05em;
   text-transform:uppercase; color:var(--sepia); margin-top:8px; text-align:center;
