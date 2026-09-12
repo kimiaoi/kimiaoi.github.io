@@ -13,7 +13,7 @@ const WEDDING_DATE = "2028-06-10T10:45:00";
    2) LIEN DU QUESTIONNAIRE RSVP — À COLLER ICI UNE FOIS CRÉÉ
    Alimente tous les boutons marqués [data-rsvp-link] sur le site.
    ----------------------------------------------------------- */
-const RSVP_URL = "#"; // TODO: coller le lien du formulaire (Google Forms ou équivalent)
+const RSVP_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdQtP85WsW5ECkyVMbj9T70noPZaijcQKH73MiGnFZr_AVCPQ/viewform";
 
 /* -----------------------------------------------------------
    Menu mobile
