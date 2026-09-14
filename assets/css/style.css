@@ -560,8 +560,8 @@ details.qa .a{ margin-top:12px; color:var(--ink-soft); }
   position:relative;
 }
 .swatch.no::before, .swatch.no::after{
-  content:""; position:absolute; inset:0; margin:auto; width:140%; height:1px;
-  background:var(--wax); top:50%; transform:rotate(45deg);
+  content:""; position:absolute; top:50%; left:50%; width:140%; height:1px;
+  background:var(--wax); transform:translate(-50%,-50%) rotate(45deg);
 }
 
 /* la règle d'or (blanc cassé vs blanc pur) : mise à part du reste de la palette */
