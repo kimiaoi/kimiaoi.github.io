@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Calendrier de l'Avent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="neige" aria-hidden="true"></div>
+
+  <section class="verrou" id="verrou">
+    <form class="verrou-carte" id="verrou-form" autocomplete="off">
+      <div class="verrou-coeur">♥</div>
+      <h1>Pour toi</h1>
+      <label for="mdp">La date de nos fiançailles</label>
+      <input id="mdp" name="mdp" inputmode="numeric" placeholder="jj/mm/aaaa" required>
+      <button class="bouton" type="submit">Ouvrir</button>
+      <p class="verrou-erreur" id="verrou-erreur" role="alert"></p>
+    </form>
+  </section>
+
+  <header class="entete" hidden>
+    <p class="surtitre">Calendrier de l'Avent</p>
+    <h1>Pour <span id="prenom">toi</span></h1>
+    <p class="compte" id="compte"></p>
+  </header>
+
+  <main class="grille" id="grille" aria-label="Les 24 portes" hidden></main>
+  <p class="credit" id="credit" hidden>Illustration : « Christmas Eve », J. Hoover &amp; Son, 1878 — domaine public (<a href="https://commons.wikimedia.org/wiki/File:ChristmasEve1878.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>)</p>
+
+  <dialog class="modale" id="modale">
+    <button class="fermer" id="fermer" aria-label="Fermer">×</button>
+    <div id="modale-contenu"></div>
+  </dialog>
+
+  <div class="effets" id="effets" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="contenu.chiffre.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
